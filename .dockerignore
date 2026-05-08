@@ -1,0 +1,9 @@
+.venv
+__pycache__
+*.pyc
+faiss_index/
+uploaded_pdfs/
+test.pdf
+*.png
+*.jpg
+.git
