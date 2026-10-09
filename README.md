@@ -148,6 +148,24 @@ learnflow/
 
 ---
 
+## 📊 Evaluation
+
+A 31-question set (`eval/questions.py`) covers both sample PDFs in
+`uploaded_pdfs/`, across five categories: basic retrieval, multi-chunk
+synthesis, out-of-scope/hallucination checks (the system should refuse
+rather than guess), phrasing robustness (same question, different wording
+or language), and edge cases.
+
+```bash
+uv run python eval/run_eval.py
+```
+
+Scoring is a documented heuristic — keyword-substring match against each
+question's expected keywords, or a refusal-phrase match for the
+hallucination-check questions — not an LLM-judged or RAGAS semantic score.
+Per-question results and the overall/per-category accuracy are written to
+`eval/results.json`.
+
 ## 🔭 Observability
 
 Every query is traced in LangFuse:
