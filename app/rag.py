@@ -31,7 +31,7 @@ def build_rag_chain(pdf_path: str):
     retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
     
     llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0,
     )
     

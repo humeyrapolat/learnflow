@@ -15,7 +15,7 @@ FAISS Vector Store → Retrieve top-k chunks
       ↓
 Prompt Template (context + question)
       ↓
-Groq LLM (Llama 3.3 70B)
+Groq LLM (openai/gpt-oss-120b)
       ↓
 Answer + LangFuse Tracing
 ```
@@ -30,7 +30,7 @@ Answer + LangFuse Tracing
 | **RAG Framework**  | LangChain (LCEL)                       |
 | **Embeddings**     | HuggingFace `all-MiniLM-L6-v2` (local) |
 | **Vector Store**   | FAISS                                  |
-| **LLM**            | Llama 3.3 70B via Groq API             |
+| **LLM**            | openai/gpt-oss-120b via Groq API             |
 | **Observability**  | LangFuse                               |
 | **PDF Processing** | PyPDFLoader                            |
 
