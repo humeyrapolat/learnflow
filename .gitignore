@@ -11,4 +11,5 @@ wheels/
 .env
 faiss_index/
 uploaded_pdfs/
+/test.pdf
 *.pyc

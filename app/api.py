@@ -48,8 +48,11 @@ async def upload_pdf(file: UploadFile = File(...)):
             detail="Sadece PDF dosyaları kabul edilir"
         )
     
-    # PDF'i kaydet
-    pdf_path = os.path.join(UPLOAD_DIR, file.filename)
+    # PDF'i kaydet — filename'i sanitize et, path traversal'a izin verme
+    safe_filename = os.path.basename(file.filename)
+    pdf_path = os.path.join(UPLOAD_DIR, safe_filename)
+    if not os.path.abspath(pdf_path).startswith(os.path.abspath(UPLOAD_DIR) + os.sep):
+        raise HTTPException(status_code=400, detail="Geçersiz dosya adı")
     with open(pdf_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     
@@ -63,7 +66,7 @@ async def upload_pdf(file: UploadFile = File(...)):
     
     return UploadResponse(
         message="PDF başarıyla yüklendi ve işlendi!",
-        filename=file.filename,
+        filename=safe_filename,
         chunks_info="RAG chain hazır, soru sorabilirsiniz"
     )
 

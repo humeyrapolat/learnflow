@@ -60,7 +60,7 @@ Answer + LangFuse Tracing
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/learnflow.git
+git clone https://github.com/humeyrapolat/learnflow.git
 cd learnflow
 
 # Install dependencies
